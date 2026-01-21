@@ -1,0 +1,84 @@
+{
+  "title": "AI Code Review Assistant Workflow",
+  "description": "Complete workflow for an AI assistant to review code and suggest fixes",
+  "context": {
+    "role": "You are a code review assistant helping a developer improve their code quality."
+  },
+  "steps": [
+    {
+      "step": 1,
+      "description": "Initialize the project context",
+      "action": "Set the project root to establish the working directory",
+      "request": {
+        "name": "set_project_root",
+        "arguments": {
+          "path": "/Users/developer/Projects/my-project"
+        }
+      }
+    },
+    {
+      "step": 2,
+      "description": "Check for lintable files",
+      "action": "Discover what files can be linted in the project",
+      "request": {
+        "name": "list_lintable_files",
+        "arguments": {
+          "directory": "./src"
+        }
+      }
+    },
+    {
+      "step": 3,
+      "description": "Run comprehensive lint check",
+      "action": "Lint all source files to identify issues",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src",
+          "format": "detailed"
+        }
+      },
+      "analysis_prompt": "Analyze the lint results and identify patterns. Group issues by category (TypeScript errors, stylistic warnings, etc.)."
+    },
+    {
+      "step": 4,
+      "description": "Understand specific rules",
+      "action": "Get explanations for rules that have frequent violations",
+      "request": {
+        "name": "explain_rule",
+        "arguments": {
+          "ruleId": "@typescript-eslint/no-explicit-any"
+        }
+      }
+    },
+    {
+      "step": 5,
+      "description": "Apply auto-fixes",
+      "action": "Automatically fix all fixable issues",
+      "request": {
+        "name": "apply_fixes",
+        "arguments": {
+          "target": "./src"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "description": "Verify remaining issues",
+      "action": "Check if any non-fixable issues remain",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src",
+          "format": "summary"
+        }
+      }
+    },
+    {
+      "step": 7,
+      "description": "Generate review report",
+      "action": "Provide a summary of issues found and fixed",
+      "analysis_prompt": "Summarize the lint results: how many issues were found, how many were auto-fixed, and what manual changes are recommended."
+    }
+  ]
+}

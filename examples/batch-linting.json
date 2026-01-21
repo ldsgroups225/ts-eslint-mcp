@@ -1,0 +1,53 @@
+{
+  "title": "Batch Linting Workflow",
+  "description": "Linting multiple files and applying fixes across the entire project",
+  "steps": [
+    {
+      "description": "Set project root",
+      "request": {
+        "name": "set_project_root",
+        "arguments": {
+          "path": "/Users/developer/Projects/my-project"
+        }
+      }
+    },
+    {
+      "description": "Get overview of all lintable files",
+      "request": {
+        "name": "list_lintable_files",
+        "arguments": {
+          "directory": "./src"
+        }
+      }
+    },
+    {
+      "description": "Lint entire source directory with summary format",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src",
+          "format": "summary"
+        }
+      }
+    },
+    {
+      "description": "Apply fixes to all source files",
+      "request": {
+        "name": "apply_fixes",
+        "arguments": {
+          "target": "./src"
+        }
+      }
+    },
+    {
+      "description": "Verify no remaining issues",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src",
+          "format": "summary"
+        }
+      }
+    }
+  ]
+}

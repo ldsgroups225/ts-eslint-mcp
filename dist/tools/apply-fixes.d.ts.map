@@ -1,0 +1,1 @@
+{"version":3,"file":"apply-fixes.d.ts","sourceRoot":"","sources":["../../src/tools/apply-fixes.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,IAAI,EAAE,MAAM,oCAAoC,CAAC;AAK1D,OAAO,KAAK,EAAE,gBAAgB,EAAoB,MAAM,0BAA0B,CAAC;AA+BnF,eAAO,MAAM,cAAc,EAAE,IAa5B,CAAC;AAEF,MAAM,WAAW,cAAc;IAC7B,MAAM,EAAE,MAAM,CAAC;CAChB;AAED,wBAAsB,gBAAgB,CAAC,IAAI,EAAE,cAAc,GAAG,OAAO,CAAC,gBAAgB,CAAC,CAiFtF"}

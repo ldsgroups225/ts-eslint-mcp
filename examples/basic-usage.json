@@ -1,0 +1,53 @@
+{
+  "title": "Basic ESLint MCP Workflow",
+  "description": "A simple workflow demonstrating the core ESLint MCP tools",
+  "steps": [
+    {
+      "description": "Set the project root before using any other tools",
+      "request": {
+        "name": "set_project_root",
+        "arguments": {
+          "path": "/Users/developer/Projects/my-project"
+        }
+      }
+    },
+    {
+      "description": "Discover lintable files in the project",
+      "request": {
+        "name": "list_lintable_files",
+        "arguments": {
+          "directory": "./src"
+        }
+      }
+    },
+    {
+      "description": "Lint a specific file with detailed output",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src/App.tsx",
+          "format": "detailed"
+        }
+      }
+    },
+    {
+      "description": "Auto-fix lint errors in the file",
+      "request": {
+        "name": "apply_fixes",
+        "arguments": {
+          "target": "./src/App.tsx"
+        }
+      }
+    },
+    {
+      "description": "Verify the fixes were applied",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src/App.tsx",
+          "format": "summary"
+        }
+      }
+    }
+  ]
+}

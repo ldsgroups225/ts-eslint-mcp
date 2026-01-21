@@ -1,0 +1,1 @@
+{"version":3,"file":"plugin-interface.js","sourceRoot":"","sources":["../../src/plugins/plugin-interface.ts"],"names":[],"mappings":"AA2CA,MAAM,OAAO,qBAAsB,SAAQ,KAAK;IAG5B;IACA;IAHlB,YACE,OAAe,EACC,QAAgB,EAChB,IAAa;QAE7B,KAAK,CAAC,OAAO,CAAC,CAAC;QAHC,aAAQ,GAAR,QAAQ,CAAQ;QAChB,SAAI,GAAJ,IAAI,CAAS;QAG7B,IAAI,CAAC,IAAI,GAAG,uBAAuB,CAAC;IACtC,CAAC;CACF"}

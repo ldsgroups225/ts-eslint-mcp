@@ -1,0 +1,61 @@
+{
+  "title": "Understanding ESLint Rules",
+  "description": "Using the explain_rule tool to understand why certain rules exist",
+  "steps": [
+    {
+      "description": "Set project root",
+      "request": {
+        "name": "set_project_root",
+        "arguments": {
+          "path": "/Users/developer/Projects/my-project"
+        }
+      }
+    },
+    {
+      "description": "Lint a file to find issues",
+      "request": {
+        "name": "lint_files",
+        "arguments": {
+          "target": "./src/App.tsx",
+          "format": "detailed"
+        }
+      }
+    },
+    {
+      "description": "Get explanation for a TypeScript rule",
+      "request": {
+        "name": "explain_rule",
+        "arguments": {
+          "ruleId": "@typescript-eslint/no-explicit-any"
+        }
+      }
+    },
+    {
+      "description": "Get explanation for a best practices rule",
+      "request": {
+        "name": "explain_rule",
+        "arguments": {
+          "ruleId": "no-unused-vars"
+        }
+      }
+    },
+    {
+      "description": "Get explanation for a stylistic rule",
+      "request": {
+        "name": "explain_rule",
+        "arguments": {
+          "ruleId": "semi"
+        }
+      }
+    },
+    {
+      "description": "Get explanation for an import rule",
+      "request": {
+        "name": "explain_rule",
+        "arguments": {
+          "ruleId": "import/order"
+        }
+      }
+    }
+  ]
+}

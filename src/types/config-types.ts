@@ -142,6 +142,16 @@ export interface ListLintableFilesResult {
 }
 
 /**
+ * Result of setting project root
+ */
+export interface SetProjectRootResult {
+  success: boolean;
+  projectRoot: string;
+  projectName: string;
+  message: string;
+}
+
+/**
  * Rule explanation result
  */
 export interface ExplainRuleResult {
