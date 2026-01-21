@@ -1,0 +1,52 @@
+{
+  "name": "eslint-mcp",
+  "version": "0.1.0",
+  "description": "A Model Context Protocol server for ESLint - AI-optimized linting with structured output",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "eslint-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js && mkdir -p dist/resources && cp src/resources/*.md dist/resources/ 2>/dev/null || true",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "eslint",
+    "linting",
+    "llm",
+    "ai"
+  ],
+  "author": "eslint-mcp",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^24.10.9",
+    "@typescript-eslint/eslint-plugin": "^8.53.1",
+    "@typescript-eslint/parser": "^8.53.1",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.17"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": false
+    }
+  }
+}
