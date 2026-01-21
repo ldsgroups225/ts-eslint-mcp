@@ -15,15 +15,31 @@ import {
   ApplyFixesArgs
 } from '../tools/apply-fixes.js';
 import {
-  listLintableFilesTool,
-  handleListLintableFiles,
-  ListLintableFilesArgs
+  listFilesTool,
+  handleListFiles,
+  ListFilesArgs
 } from '../tools/list-lintable-files.js';
 import {
   explainRuleTool,
   handleExplainRule,
   ExplainRuleArgs
 } from '../tools/explain-rule.js';
+// TypeScript tools
+import {
+  checkTypesTool,
+  handleCheckTypes,
+  CheckTypesArgs
+} from '../tools/typescript/check-types.js';
+import {
+  readTsconfigTool,
+  handleReadTsconfig,
+  ReadTsconfigArgs
+} from '../tools/typescript/read-tsconfig.js';
+import {
+  explainTsErrorTool,
+  handleExplainTsError,
+  ExplainTsErrorArgs
+} from '../tools/typescript/explain-ts-error.js';
 import type {
   SetProjectRootResult,
   LintFilesResult,
@@ -31,7 +47,16 @@ import type {
   ListLintableFilesResult,
   ExplainRuleResult
 } from '../types/config-types.js';
+import type { TscError } from '../utils/tsc-output-processor.js';
+import type { ReadTsconfigResult } from '../tools/typescript/read-tsconfig.js';
+import type { ExplainTsErrorResult } from '../tools/typescript/explain-ts-error.js';
 
+// Re-export types
+export type { CheckTypesArgs, CheckTypesResult } from '../tools/typescript/check-types.js';
+export type { ReadTsconfigArgs, ReadTsconfigResult } from '../tools/typescript/read-tsconfig.js';
+export type { ExplainTsErrorArgs, ExplainTsErrorResult } from '../tools/typescript/explain-ts-error.js';
+
+// ESLint Plugins
 export const setProjectRootPlugin = createToolPlugin<SetProjectRootArgs, SetProjectRootResult>(
   setProjectRootTool,
   handleSetProjectRoot
@@ -47,9 +72,9 @@ export const applyFixesPlugin = createToolPlugin<ApplyFixesArgs, ApplyFixesResul
   handleApplyFixes
 );
 
-export const listLintableFilesPlugin = createToolPlugin<ListLintableFilesArgs, ListLintableFilesResult>(
-  listLintableFilesTool,
-  handleListLintableFiles
+export const listFilesPlugin = createToolPlugin<ListFilesArgs, ListLintableFilesResult>(
+  listFilesTool,
+  handleListFiles
 );
 
 export const explainRulePlugin = createToolPlugin<ExplainRuleArgs, ExplainRuleResult>(
@@ -57,10 +82,35 @@ export const explainRulePlugin = createToolPlugin<ExplainRuleArgs, ExplainRuleRe
   handleExplainRule
 );
 
+// TypeScript Plugins
+export const checkTypesPlugin = createToolPlugin<CheckTypesArgs, { success: boolean; errors: TscError[]; summary: { filesWithErrors: number; totalErrors: number; totalWarnings: number; }; message: string; }>(
+  checkTypesTool,
+  handleCheckTypes
+);
+
+export const readTsconfigPlugin = createToolPlugin<ReadTsconfigArgs, ReadTsconfigResult>(
+  readTsconfigTool,
+  handleReadTsconfig
+);
+
+export const explainTsErrorPlugin = createToolPlugin<ExplainTsErrorArgs, ExplainTsErrorResult>(
+  explainTsErrorTool,
+  handleExplainTsError
+);
+
+// Backward compatibility
+export const listLintableFilesPlugin = listFilesPlugin;
+
 export const allPlugins = [
+  // Context
   setProjectRootPlugin,
+  // ESLint Tools
   lintFilesPlugin,
   applyFixesPlugin,
-  listLintableFilesPlugin,
+  listFilesPlugin,
   explainRulePlugin,
+  // TypeScript Tools
+  checkTypesPlugin,
+  readTsconfigPlugin,
+  explainTsErrorPlugin,
 ];
